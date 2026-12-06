@@ -1,0 +1,256 @@
+/* כמעט חדש: שפה עיצובית לפי מדריך המותג */
+:root {
+  --yellow: #FFD60A;   /* מותג: תגית, מדבקות מחיר, הדגשות */
+  --ink: #15131A;      /* טקסט, קווי מתאר, צללים */
+  --chalk: #F3F3EE;    /* רקע */
+  --denim: #2F5BFF;    /* פעולות בלבד */
+  --mint: #2EC98A;     /* חדשות טובות */
+  --red: #FF5A4F;      /* פגמים בלבד */
+  --white: #FFFFFF;
+  --muted: #4A4752;
+  --line: 2.5px solid var(--ink);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: 'Rubik', system-ui, 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+body > main { flex: 1; width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--denim); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.price-font { font-family: 'Space Grotesk', 'Rubik', system-ui, sans-serif; font-weight: 700; }
+
+/* כותרת עליונה: פאנל כהה עם הלוגו מימין */
+.topbar { background: var(--ink); color: var(--white); position: sticky; top: 0; z-index: 10; }
+.topbar .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 46px; height: 46px; flex: none; }
+.wordmark { font-weight: 700; font-size: 24px; line-height: 1; white-space: nowrap; }
+.wordmark .label { display: inline-block; background: var(--yellow); color: var(--ink); padding: 2px 8px 4px; border-radius: 8px; margin-inline-start: 4px; }
+.nav { display: flex; gap: 4px; margin-inline-start: auto; }
+.nav a { padding: 0 12px; border-radius: 999px; font-weight: 500; min-height: 44px; display: flex; align-items: center; color: #D9D7DE; }
+.nav a:hover { color: var(--white); }
+.nav a.active { background: var(--yellow); color: var(--ink); font-weight: 700; }
+
+/* עמוד הבית */
+.hero { padding: 26px 0 8px; }
+.hero h1 { margin: 0 0 4px; font-size: 30px; line-height: 38px; font-weight: 700; }
+.hero p { margin: 0 0 14px; color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; height: 54px; padding: 0 50px; border: var(--line); border-radius: 14px; background: var(--white); font-size: 16px; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.search svg { position: absolute; top: 17px; inset-inline-start: 18px; }
+
+.chips { display: flex; gap: 10px; overflow-x: auto; padding: 16px 4px 8px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 44px; padding: 0 18px; border-radius: 999px; border: var(--line); background: var(--white); color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+.section-head { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 14px; }
+.section-head h2 { margin: 0; font-size: 21px; font-weight: 700; }
+.section-head span { font-size: 13px; color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 6px 36px 0; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.card { position: relative; display: flex; flex-direction: column; background: var(--white); border: var(--line); border-radius: 16px; overflow: hidden; min-width: 0; box-shadow: 6px 6px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+.card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.card .pic { position: relative; aspect-ratio: 4 / 3; border-bottom: var(--line); }
+.card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.card .body { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
+.card .name { font-size: 14px; font-weight: 500; line-height: 19px; min-height: 38px; }
+.card .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.rate { font-size: 12.5px; color: var(--muted); }
+
+/* מדבקת מחיר: צהובה, קו מתאר, מוטה 3 מעלות (מימין לשמאל) */
+.sticker { display: inline-flex; align-items: baseline; gap: 6px; align-self: flex-start; background: var(--yellow); color: var(--ink); border: var(--line); border-radius: 10px; padding: 2px 10px; transform: rotate(3deg); font-family: 'Space Grotesk', 'Rubik', system-ui, sans-serif; font-weight: 700; font-size: 18px; box-shadow: 2px 2px 0 var(--ink); }
+.sticker .was { font-size: 12px; font-weight: 500; text-decoration: line-through; opacity: .75; }
+.sticker.big { font-size: 30px; padding: 4px 16px; border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); }
+.sticker.big .was { font-size: 16px; }
+.card .sticker { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 1; }
+
+/* תגיות מצב */
+.tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.tag.almost { background: var(--yellow); }
+.tag.good { background: var(--white); }
+.tag.used { background: var(--chalk); }
+.tag.new { background: var(--mint); }
+.tag.parent { background: var(--chalk); font-size: 12px; }
+
+.empty { padding: 32px 16px; text-align: center; background: var(--white); border: var(--line); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); font-weight: 500; }
+
+/* עמוד מוצר */
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 0; font-weight: 500; color: var(--denim); }
+.product { display: grid; grid-template-columns: 1fr; gap: 24px; padding: 4px 6px 120px 0; }
+@media (min-width: 800px) { .product { grid-template-columns: 1.1fr 1fr; align-items: start; padding-bottom: 48px; } }
+.product .gallery { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; border: var(--line); box-shadow: 6px 6px 0 var(--ink); }
+.product .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.product h1 { margin: 0 0 12px; font-size: 27px; line-height: 35px; font-weight: 700; }
+.price-row { display: flex; align-items: center; gap: 14px; margin: 4px 0 16px; flex-wrap: wrap; }
+.desc { font-size: 16px; line-height: 25px; margin: 0 0 14px; }
+.honest { margin: 0 0 16px; padding: 12px 14px; background: var(--red); color: var(--ink); border: var(--line); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); font-size: 15px; line-height: 22px; }
+.honest b { font-weight: 700; }
+.seller { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--white); border: var(--line); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
+.avatar { width: 46px; height: 46px; border-radius: 23px; background: var(--yellow); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; flex: none; }
+.seller .who { flex: 1; min-width: 0; }
+.seller .who b { display: block; font-size: 15px; }
+.seller .who span { font-size: 13px; color: var(--muted); }
+
+.actions { display: flex; gap: 12px; }
+.actions.bar { position: fixed; inset-inline: 0; bottom: 0; padding: 12px 16px 14px; background: var(--chalk); border-top: var(--line); z-index: 10; }
+@media (min-width: 800px) { .actions.bar { position: static; padding: 22px 0 0; background: none; border: 0; } }
+.btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 12px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; border: var(--line); box-shadow: 3px 3px 0 var(--ink); text-align: center; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.primary { background: var(--denim); color: var(--white); flex: 1.3; }
+.btn.secondary { background: var(--white); color: var(--ink); font-size: 15px; }
+
+.notice { margin-top: 14px; padding: 12px 14px; background: var(--mint); border: var(--line); border-radius: 14px; font-size: 14.5px; font-weight: 500; }
+
+/* כותרת תחתונה */
+.foot { background: var(--ink); color: var(--white); margin-top: 8px; }
+.foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 22px; }
+.foot .tagline { font-weight: 700; }
+.foot .tagline .hl { background: var(--yellow); color: var(--ink); padding: 0 6px 2px; border-radius: 6px; }
+.foot small { color: #BDBAC4; }
+
+@media (max-width: 480px) {
+  .wordmark { font-size: 20px; }
+  .logo svg { width: 38px; height: 38px; }
+  .nav a { padding: 0 9px; font-size: 14px; }
+  .hero h1 { font-size: 25px; line-height: 32px; }
+}
+
+/* ---------- רכיבים לשלבים 2 עד 6 ---------- */
+.page-title { margin: 22px 0 6px; font-size: 28px; line-height: 36px; font-weight: 700; }
+.page-sub { margin: 0 0 18px; color: var(--muted); }
+.panel { background: var(--white); border: var(--line); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); padding: 16px; margin: 0 6px 20px 0; }
+.panel h2 { margin: 0 0 12px; font-size: 19px; font-weight: 700; }
+.panel h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.narrow { max-width: 620px; }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 0 20px; }
+@media (min-width: 860px) { .two-col { grid-template-columns: 1.2fr 1fr; align-items: start; } }
+
+/* טפסים */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label, .field .label-text { font-weight: 500; font-size: 14.5px; }
+.field .hint { font-size: 13px; color: var(--muted); }
+.input, .textarea, .select { width: 100%; min-height: 48px; padding: 10px 14px; border: var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 16px; }
+.textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 6px 0; font-size: 14.5px; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); flex: none; }
+.error-box { padding: 10px 14px; background: var(--red); border: var(--line); border-radius: 12px; font-size: 14.5px; font-weight: 500; margin-bottom: 14px; }
+.field.invalid .input, .field.invalid .textarea, .field.invalid .select { box-shadow: 3px 3px 0 var(--red); }
+.field .err { font-size: 13px; font-weight: 500; color: var(--ink); background: var(--red); border-radius: 6px; padding: 1px 8px; align-self: flex-start; }
+
+/* בחירה בכפתורים (מצב, דרך מסירה, מועד) */
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { min-height: 44px; padding: 8px 16px; border: var(--line); border-radius: 999px; background: var(--white); font-size: 14.5px; font-weight: 500; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); text-align: start; color: var(--ink); }
+.choice[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.choice.big { border-radius: 14px; flex: 1; min-width: 150px; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; }
+.choice.big small { font-weight: 400; opacity: .8; }
+
+/* לשוניות */
+.tabs { display: flex; gap: 6px; padding: 5px; background: var(--white); border: var(--line); border-radius: 14px; margin-bottom: 16px; }
+.tab { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: transparent; font-size: 15px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* מונה +/- */
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; background: var(--white); border: var(--line); border-radius: 14px; }
+.stepper button { width: 52px; height: 52px; border: var(--line); border-radius: 12px; background: var(--white); font-size: 26px; font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); color: var(--ink); }
+.stepper button:disabled { opacity: .35; cursor: default; }
+.stepper .val { font-family: 'Space Grotesk', 'Rubik', sans-serif; font-weight: 700; font-size: 34px; }
+.stepper.small button { width: 44px; height: 44px; font-size: 22px; }
+.stepper.small .val { font-size: 22px; }
+
+/* מוצר קטן בשורה */
+.mini { display: flex; align-items: center; gap: 12px; }
+.mini .thumb { width: 64px; height: 64px; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; flex: none; position: relative; }
+.mini .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mini .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mini .txt b { font-size: 15px; line-height: 20px; }
+.mini .txt span { font-size: 13px; color: var(--muted); }
+
+.pick-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.pick { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: var(--line); border-radius: 14px; background: var(--white); cursor: pointer; text-align: start; color: var(--ink); font-size: 15px; }
+.pick[aria-pressed="true"] { background: var(--yellow); }
+.pick .dot { width: 22px; height: 22px; border-radius: 11px; border: 2.5px solid var(--ink); flex: none; background: var(--white); }
+.pick[aria-pressed="true"] .dot { background: var(--ink); box-shadow: inset 0 0 0 4px var(--yellow); }
+
+/* סיכום מחיר */
+.sum { display: flex; flex-direction: column; gap: 8px; }
+.sum .line { display: flex; justify-content: space-between; font-size: 15px; }
+.sum .total { padding-top: 10px; border-top: var(--line); font-size: 20px; font-weight: 700; }
+.sum .total .price-font { font-size: 22px; }
+
+/* תיבת "נמכרו לאחרונה" */
+.sold-box { padding: 12px 14px; background: var(--chalk); border: var(--line); border-radius: 14px; margin-bottom: 14px; }
+.sold-box h3 { margin: 0 0 8px; font-size: 15px; }
+.sold-box .line { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 3px 0; }
+.sold-box .rec { margin-top: 8px; font-weight: 700; }
+
+/* סטטוסים */
+.status { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.status.wait { background: var(--yellow); }
+.status.ok { background: var(--mint); }
+.status.off { background: var(--chalk); }
+.status.info { background: var(--white); }
+
+/* רשימות בפרופיל */
+.list { display: flex; flex-direction: column; gap: 12px; }
+.item { padding: 12px; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); display: flex; flex-direction: column; gap: 10px; }
+.item .top { display: flex; align-items: center; gap: 12px; }
+.item .top .mini { flex: 1; min-width: 0; }
+.item .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn.sm { flex: none; min-height: 44px; font-size: 14px; padding: 0 14px; }
+.muted { color: var(--muted); font-size: 14px; }
+.empty-sm { padding: 14px; border: 2px dashed var(--ink); border-radius: 14px; text-align: center; color: var(--muted); font-size: 14.5px; }
+
+/* כוכבים */
+.stars { display: flex; gap: 4px; direction: ltr; justify-content: flex-end; }
+.stars button { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; }
+.stars svg { width: 34px; height: 34px; }
+
+/* גלריה */
+.thumbs { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.thumbs button { width: 64px; height: 64px; padding: 0; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--white); cursor: pointer; position: relative; }
+.thumbs button[aria-current="true"] { box-shadow: 3px 3px 0 var(--ink); outline: 3px solid var(--yellow); }
+.thumbs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* העלאת תמונות */
+.photos { display: flex; flex-wrap: wrap; gap: 10px; }
+.photo-add { width: 88px; height: 88px; border: 2.5px dashed var(--ink); border-radius: 14px; background: var(--yellow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.photo-add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.photo { width: 88px; height: 88px; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; position: relative; background: var(--white); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo button { position: absolute; top: 4px; inset-inline-end: 4px; width: 28px; height: 28px; border-radius: 14px; border: 2px solid var(--ink); background: var(--white); font-weight: 700; cursor: pointer; line-height: 1; }
+.photo .first { position: absolute; bottom: 4px; inset-inline-start: 4px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 0 6px; }
+
+/* שלבים בהרשמה */
+.steps { display: flex; gap: 8px; margin-bottom: 16px; }
+.steps span { flex: 1; height: 8px; border-radius: 4px; border: 2px solid var(--ink); background: var(--white); }
+.steps span.on { background: var(--yellow); }
+
+/* הודעה קופצת */
+.toast { position: fixed; bottom: 90px; inset-inline: 16px; max-width: 420px; margin: 0 auto; padding: 12px 16px; background: var(--mint); border: var(--line); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); font-weight: 700; z-index: 50; text-align: center; }
+
+/* תגיות על כרטיס */
+.card .flag { position: absolute; bottom: 10px; inset-inline-end: 10px; z-index: 1; }
+.card.reserved .pic img { opacity: .55; }
+
+.success-icon { width: 72px; height: 72px; border-radius: 36px; background: var(--mint); border: var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 4px 4px 0 var(--ink); margin: 26px 0 8px; }
+.parent-zone { background: var(--yellow); }
+.parent-zone .item { background: var(--white); }
+.code { font-family: 'Space Grotesk', monospace; font-size: 26px; letter-spacing: .3em; text-align: center; }
+.link { color: var(--denim); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; font-size: inherit; padding: 0; }
+.rec-row { margin-bottom: 8px; }
